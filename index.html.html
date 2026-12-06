@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSF Official Competition Rules & Traditional Fan Signals</title>
+<style>
+  body { font-family: 'Georgia', serif; background: #f4f5f7; color: #1f2937; margin: 0; padding: 25px 15px; line-height: 1.65; }
+  .wrapper { max-width: 1000px; margin: 0 auto; background: #ffffff; border: 1px solid #d4af37; border-radius: 8px; padding: 32px 28px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+  .lang-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .lang-btn { background: #f8f9fa; border: 1px solid #b8963e; color: #1e293b; padding: 8px 15px; font-size: 13px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+  .lang-btn.active, .lang-btn:hover { background: #1e293b; color: #f5dfa0; border-color: #1e293b; }
+  header { text-align: center; border-bottom: 2px solid #d4af37; padding-bottom: 22px; margin-bottom: 28px; }
+  .badge { display: inline-block; padding: 5px 14px; background: #fdf8eb; border: 1px solid #d4af37; border-radius: 20px; font-size: 11px; letter-spacing: 1.5px; color: #8a6d3b; margin-bottom: 10px; font-weight: bold; }
+  h1 { font-size: 26px; color: #0f172a; margin: 5px 0 8px; letter-spacing: 1px; }
+  .sub { color: #475569; font-size: 14px; margin: 0; }
+  h2 { font-size: 19px; color: #0f172a; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 8px; margin-top: 32px; }
+  .rule-card { background: #f8fafc; border: 1px solid #e2e8f0; border-inline-start: 4px solid #b8963e; border-radius: 6px; padding: 18px 20px; margin-bottom: 16px; }
+  .rule-card h3 { margin: 0 0 10px; font-size: 16.5px; color: #1e293b; }
+  .rule-card ul { margin: 0; padding-inline-start: 20px; color: #334155; font-size: 14.5px; }
+  .rule-card li { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+  th { background: #1e293b; color: #f5dfa0; padding: 12px; border: 1px solid #cbd5e1; text-align: start; }
+  td { background: #ffffff; padding: 12px; border: 1px solid #cbd5e1; vertical-align: middle; color: #1e293b; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .cmd { color: #8a6d3b; font-weight: bold; white-space: nowrap; }
+  .sig-cell { text-align: center; width: 95px; background: #fdfbf7 !important; }
+  footer { text-align: center; margin-top: 35px; padding-top: 18px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="lang-bar">
+    <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
+    <button type="button" class="lang-btn" onclick="setLang('es', this)">Español</button>
+    <button type="button" class="lang-btn" onclick="setLang('ar', this)">العربية</button>
+    <button type="button" class="lang-btn" onclick="setLang('pt', this)">Português</button>
+    <button type="button" class="lang-btn" onclick="setLang('fr', this)">Français</button>
+  </div>
+  <header>
+    <div class="badge" id="badge">INSF OFFICIAL COMPETITION STANDARD</div>
+    <h1 id="mainTitle">OFFICIAL COMPETITION RULES &amp; TRADITIONAL FAN SIGNALS</h1>
+    <p class="sub" id="subTitle">International Northern Ssireum Federation (INSF)</p>
+  </header>
+  <div id="contentArea"></div>
+  <footer>
+    <strong>INTERNATIONAL NORTHERN SSIRUM FEDERATION (INSF)</strong><br>
+    A U.S. Public Benefit Corporation • Est. 2016 • UNESCO 2003 Convention ICH Network
+  </footer>
+</div>
+
+<script>
+const svgIcons = {
+  ready: '<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="16" r="7" fill="#1e293b"/><path d="M26 30 Q40 26 54 30 L52 54 L28 54 Z" fill="#334155"/><line x1="26" y1="32" x2="32" y2="42" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><line x1="54" y1="32" x2="48" y2="42" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><rect x="24" y="39" width="32" height="5" rx="2" fill="#d4af37" stroke="#8a6d3b" stroke-width="1"/></svg>',
+  start: '<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="34" cy="16" r="7" fill="#1e293b"/><path d="M22 30 Q34 26 46 30 L44 54 L24 54 Z" fill="#334155"/><line x1="45" y1="32" x2="58" y2="44" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><path d="M58 44 L74 34 A18 18 0 0 1 72 56 Z" fill="#d4af37" stroke="#8a6d3b" stroke-width="1.2"/><path d="M62 24 L62 62" stroke="#b83227" stroke-width="2" stroke-dasharray="3,2"/><polygon points="62,66 58,59 66,59" fill="#b83227"/></svg>',
+  stop: '<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="24" r="7" fill="#1e293b"/><path d="M28 38 Q40 34 52 38 L50 62 L30 62 Z" fill="#334155"/><line x1="28" y1="40" x2="12" y2="40" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="38" x2="50" y2="20" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><path d="M50 20 L38 8 A16 16 0 0 1 62 8 Z" fill="#d4af37" stroke="#8a6d3b" stroke-width="1.2"/></svg>',
+  warn: '<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="24" r="7" fill="#1e293b"/><path d="M28 38 Q40 34 52 38 L50 62 L30 62 Z" fill="#334155"/><line x1="28" y1="40" x2="14" y2="46" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><line x1="52" y1="38" x2="56" y2="24" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><rect x="54" y="6" width="5" height="20" rx="2" fill="#b83227" stroke="#7f1d1d" stroke-width="1"/></svg>',
+  win: '<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="34" cy="22" r="7" fill="#1e293b"/><path d="M22 36 Q34 32 46 36 L44 60 L24 60 Z" fill="#334155"/><line x1="45" y1="36" x2="58" y2="22" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><path d="M58 22 L56 6 A16 16 0 0 1 73 20 Z" fill="#d4af37" stroke="#8a6d3b" stroke-width="1.2"/></svg>',
+  rematch: '<svg width="68" height="68" viewBox="0 0 80 80"><circle cx="40" cy="16" r="7" fill="#1e293b"/><path d="M26 30 Q40 26 54 30 L52 54 L28 54 Z" fill="#334155"/><rect x="26" y="38" width="28" height="4.5" rx="2" fill="#d4af37" stroke="#8a6d3b" stroke-width="1"/><path d="M28 32 A14 14 0 1 1 52 48" fill="none" stroke="#b83227" stroke-width="2"/><polygon points="52,51 48,44 56,45" fill="#b83227"/></svg>'
+};
+
+const data = {
+  en: {
+    dir: "ltr",
+    badge: "INSF OFFICIAL COMPETITION STANDARD",
+    mainTitle: "OFFICIAL COMPETITION RULES & TRADITIONAL FAN SIGNALS",
+    subTitle: "International Northern Ssireum Federation (INSF)",
+    html: '<h2>CHAPTER I. INSF INTERNATIONAL COMPETITION RULES</h2>' +
+      '<div class="rule-card"><h3>1. Free Attire & Mandatory White Cotton Belt</h3><ul>' +
+      '<li><strong>Open Attire Policy:</strong> Sportswear, martial arts uniforms (Dobok), or national traditional attire are freely permitted. Metallic items must be removed.</li>' +
+      '<li><strong>Mandatory White Cotton Belt:</strong> All competitors must wear an unbleached white cotton belt (width 10–15 cm, length 2.5–3 m) around the waist.</li></ul></div>' +
+      '<div class="rule-card"><h3>2. Competition Divisions & Match Start</h3><ul>' +
+      '<li><strong>Belt Ssireum Division:</strong> Both athletes stand upright and grip both sides of each other\'s waist belt before starting upon the Referee\'s Korean command <em>"Sijak!"</em> and fan signal.</li>' +
+      '<li><strong>Mindung (Bare-handed) Ssireum Division:</strong> Both athletes stand apart and engage simultaneously upon the Referee\'s command <em>"Sijak!"</em> and fan signal.</li></ul></div>' +
+      '<div class="rule-card"><h3>3. Victory Criteria & Permitted Techniques</h3><ul>' +
+      '<li><strong>Fall = Defeat:</strong> The first athlete whose body part other than the soles of the feet (knee, hand, elbow, hip, back) touches the ground loses the bout.</li>' +
+      '<li><strong>Open Traditional Takedowns:</strong> All traditional throwing, tripping, and takedown techniques (Ssireum, Wrestling, Judo, Sambo, Kurash, Bökh) are permitted.</li>' +
+      '<li><strong>Permitted Close-Range Techniques:</strong> Pushing the opponent\'s face or neck with an open palm, as well as driving the head against the opponent\'s chest, are officially permitted.</li></ul></div>' +
+      '<div class="rule-card"><h3>4. Prohibited Techniques (Safety Regulations)</h3><ul>' +
+      '<li><strong>No Heavy Striking:</strong> Punching, kicking, or striking with elbows or knees, as well as forceful strikes intended to injure, are strictly prohibited.</li>' +
+      '<li><strong>No Chokes or Joint Locks:</strong> Strangulation, chokeholds, and twisting or locking joints (elbow, shoulder, knee, fingers) are prohibited.</li>' +
+      '<li><strong>No Head/Neck Spiking (Slams):</strong> Lifting and slamming an opponent directly onto their head or neck is strictly forbidden.</li>' +
+      '<li><strong>No Direct Knee-Joint Tackles:</strong> Kicking or tackling directly into the side of an opponent\'s knee joint is prohibited.</li></ul></div>' +
+      '<h2>CHAPTER II. TRADITIONAL FOLDING FAN COMMANDS & SIGNALS</h2>' +
+      '<table><tr><th>Stage</th><th>Korean Command</th><th>INSF Traditional Folding Fan Signal</th><th>Application</th><th style="text-align:center;">Signal</th></tr>' +
+      '<tr><td>1. Ready</td><td class="cmd">"Jun-bi!" (준비)</td><td>Hold the folded fan horizontally at chest height with both hands.</td><td>Confirming belt grip or alignment</td><td class="sig-cell">' + svgIcons.ready + '</td></tr>' +
+      '<tr><td>2. Start</td><td class="cmd">"Si-jak!" (시작)</td><td>Snap the fan wide open and sweep it forcefully downward.</td><td>Declaring match start (no whistle)</td><td class="sig-cell">' + svgIcons.start + '</td></tr>' +
+      '<tr><td>3. Stop</td><td class="cmd">"Geu-cheo!" (그쳐)</td><td>Raise the open fan high overhead while extending the other arm horizontally.</td><td>Fall, time-up, out-of-bounds, or foul</td><td class="sig-cell">' + svgIcons.stop + '</td></tr>' +
+      '<tr><td>4. Warning</td><td class="cmd">"Gyeong-go!" (경고)</td><td>Point the folded fan tip toward the offender, then raise it vertically overhead.</td><td>Prohibited strikes, joint attacks, or stalling</td><td class="sig-cell">' + svgIcons.warn + '</td></tr>' +
+      '<tr><td>5. Winner</td><td class="cmd">"Seung!" (승)</td><td>Return athletes to center, then extend the open fan 45° upward toward the winner.</td><td>Declaring the winner of the bout</td><td class="sig-cell">' + svgIcons.win + '</td></tr>' +
+      '<tr><td>6. Rematch</td><td class="cmd">"Jae-si-hap!" (재시합)</td><td>Rotate the folded fan in two circles in front of the chest.</td><td>Simultaneous fall (tie)</td><td class="sig-cell">' + svgIcons.rematch + '</td></tr></table>'
+  },
+  es: {
+    dir: "ltr",
+    badge: "ESTÁNDAR OFICIAL DE COMPETICIÓN INSF",
+    mainTitle: "REGLAS OFICIALES DE COMPETICIÓN Y SEÑALES DE ABANICO",
+    subTitle: "Federación Internacional de Ssireum del Norte (INSF)",
+    html: '<h2>CAPÍTULO I. REGLAS INTERNACIONALES DE COMPETICIÓN INSF</h2>' +
+      '<div class="rule-card"><h3>1. Vestimenta Libre y Cinturón Blanco de Algodón Obligatorio</h3><ul>' +
+      '<li><strong>Vestimenta Libre:</strong> Se permite ropa deportiva, Dobok o vestimenta tradicional nacional. Deben retirarse objetos metálicos.</li>' +
+      '<li><strong>Cinturón Blanco Obligatorio:</strong> Todos los competidores deben llevar un cinturón de algodón blanco (10–15 cm de ancho, 2.5–3 m de largo) en la cintura.</li></ul></div>' +
+      '<div class="rule-card"><h3>2. Divisiones e Inicio del Combate</h3><ul>' +
+      '<li><strong>Ssireum con Cinturón:</strong> Ambos atletas de pie sujetan ambos lados del cinturón blanco e inician tras la orden <em>"¡Sijak!"</em> y la señal del abanico.</li>' +
+      '<li><strong>Ssireum Mindung (Sin Cinturón):</strong> Ambos atletas separados chocan simultáneamente tras la orden <em>"¡Sijak!"</em> y la señal del abanico.</li></ul></div>' +
+      '<div class="rule-card"><h3>3. Criterio de Victoria y Técnicas Permitidas</h3><ul>' +
+      '<li><strong>Caída = Derrota:</strong> Pierde el combate el primer atleta que toque el suelo con cualquier parte del cuerpo excepto las plantas de los pies.</li>' +
+      '<li><strong>Derribos Tradicionales Abiertos:</strong> Se permiten todas las técnicas tradicionales de derribo (Ssireum, Lucha, Judo, Sambo, Kurash, Bökh).</li>' +
+      '<li><strong>Técnicas de Contacto Permitidas:</strong> Se permite empujar el rostro o cuello con la palma abierta y empujar con la cabeza contra el pecho del rival.</li></ul></div>' +
+      '<div class="rule-card"><h3>4. Técnicas Prohibidas (Seguridad)</h3><ul>' +
+      '<li><strong>Prohibidos Golpes Fuertes:</strong> Puñetazos, patadas, codazos, rodillazos o golpes contundentes están prohibidos.</li>' +
+      '<li><strong>Sin Estrangulaciones ni Llaves Articulares:</strong> Prohibidas las luxaciones de codo, hombro, rodilla o dedos y estrangulaciones.</li>' +
+      '<li><strong>Prohibido Clavar Cabeza o Cuello:</strong> Prohibido proyectar al oponente directamente sobre su cabeza o cuello.</li>' +
+      '<li><strong>Sin Placajes Directos a la Rodilla:</strong> Prohibido patear o embestir lateralmente la articulación de la rodilla.</li></ul></div>' +
+      '<h2>CAPÍTULO II. ÓRDENES Y SEÑALES TRADICIONALES CON ABANICO</h2>' +
+      '<table><tr><th>Fase</th><th>Orden en Coreano</th><th>Señal Tradicional con Abanico INSF</th><th>Aplicación</th><th style="text-align:center;">Señal</th></tr>' +
+      '<tr><td>1. Preparados</td><td class="cmd">"Jun-bi!" (준비)</td><td>Sostener el abanico cerrado horizontalmente al pecho con ambas manos.</td><td>Confirmar agarre o alineación</td><td class="sig-cell">' + svgIcons.ready + '</td></tr>' +
+      '<tr><td>2. Inicio</td><td class="cmd">"Si-jak!" (시작)</td><td>Abrir el abanico de golpe y bajarlo con fuerza hacia abajo.</td><td>Iniciar el combate (sin silbato)</td><td class="sig-cell">' + svgIcons.start + '</td></tr>' +
+      '<tr><td>3. Alto</td><td class="cmd">"Geu-cheo!" (그쳐)</td><td>Elevar el abanico abierto sobre la cabeza y extender el otro brazo.</td><td>Caída, tiempo, fuera o falta</td><td class="sig-cell">' + svgIcons.stop + '</td></tr>' +
+      '<tr><td>4. Advertencia</td><td class="cmd">"Gyeong-go!" (경고)</td><td>Señalar al infractor con la punta del abanico cerrado y elevarlo verticalmente.</td><td>Técnica prohibida o pasividad</td><td class="sig-cell">' + svgIcons.warn + '</td></tr>' +
+      '<tr><td>5. Ganador</td><td class="cmd">"Seung!" (승)</td><td>Volver al centro y extender el abanico abierto a 45° hacia el ganador.</td><td>Declarar al vencedor del asalto</td><td class="sig-cell">' + svgIcons.win + '</td></tr>' +
+      '<tr><td>6. Repetición</td><td class="cmd">"Jae-si-hap!" (재시합)</td><td>Girar el abanico cerrado en dos círculos frente al pecho.</td><td>Caída simultánea (empate)</td><td class="sig-cell">' + svgIcons.rematch + '</td></tr></table>'
+  },
+  ar: {
+    dir: "rtl",
+    badge: "المعيار الرسمي للمنافسة في الاتحاد الدولي (INSF)",
+    mainTitle: "قواعد المنافسة الرسمية وإشارات المروحة التقليدية للتحكيم",
+    subTitle: "الاتحاد الدولي للمصارعة الشمالية (INSF)",
+    html: '<h2>الفصل الأول: قواعد المنافسة الدولية للاتحاد (INSF)</h2>' +
+      '<div class="rule-card"><h3>1. حرية الملابس وإلزامية الحزام القطني الأبيض</h3><ul>' +
+      '<li><strong>حرية الزي الرياضي:</strong> يُسمح بالملابس الرياضية أو بدلات الفنون القتالية أو الأزياء الوطنية التقليدية، مع إزالة أي معادن.</li>' +
+      '<li><strong>الحزام القطني الأبيض الإلزامي:</strong> يجب على جميع المتنافسين ارتداء حزام قطني أبيض (بعرض 10-15 سم وطول 2.5-3 أمتار) حول الخصر.</li></ul></div>' +
+      '<div class="rule-card"><h3>2. فئات المنافسة وإجراءات البدء</h3><ul>' +
+      '<li><strong>فئة مصارعة الحزام (Belt Ssireum):</strong> يقف اللاعبان ويمسك كل منهما بجانبي حزام خصر الخصم، وتبدأ المباراة عند نداء <em>"سيجاك!" (Sijak!)</em> مع إشارة المروحة.</li>' +
+      '<li><strong>فئة المصارعة الحرة (Mindung Ssireum):</strong> يقف اللاعبان على مسافة محددة ثم يشتبكان فور نداء <em>"سيجاك!"</em> وإشارة المروحة.</li></ul></div>' +
+      '<div class="rule-card"><h3>3. معايير الفوز والتقنيات المسموحة</h3><ul>' +
+      '<li><strong>السقوط = الخسارة:</strong> يخسر الجولة أول لاعب يلمس الأرض بأي جزء من جسده باستثناء باطن القدمين.</li>' +
+      '<li><strong>إتاحة تقنيات الإسقاط التقليدية:</strong> يُسمح بجميع تقنيات الرمي والإسقاط (السيروم، المصارعة، الجودو، السامبو، الكوراش، البوك).</li>' +
+      '<li><strong>تقنيات الاشتباك المسموحة:</strong> يُسمح بدفع وجه الخصم أو رقبته براحة اليد المفتوحة، وكذلك الدفع بالرأس ضد صدر الخصم.</li></ul></div>' +
+      '<div class="rule-card"><h3>4. التقنيات المحظورة (قواعد السلامة)</h3><ul>' +
+      '<li><strong>منع الضربات القوية:</strong> يُحظر اللكم والركل والضرب بالمرفق أو الركبة أو الضرب المؤذي.</li>' +
+      '<li><strong>منع الخنق وكسر المفاصل:</strong> يُحظر الخنق وليّ المفاصل (المرفق، الكتف، الركبة، الأصابع).</li>' +
+      '<li><strong>منع الإسقاط العمودي على الرأس أو الرقبة:</strong> يُمنع رفع الخصم وإسقاطه مباشرة على رأسه أو رقبته.</li>' +
+      '<li><strong>منع مهاجمة مفصل الركبة مباشرة:</strong> يُحظر ركل أو صدم مفصل الركبة من الجانب.</li></ul></div>' +
+      '<h2>الفصل الثاني: نداءات وإشارات المروحة التقليدية للحكم</h2>' +
+      '<table><tr><th>المرحلة</th><th>النداء الكوري</th><th>إشارة المروحة التقليدية INSF</th><th>التطبيق</th><th style="text-align:center;">الإشارة</th></tr>' +
+      '<tr><td>1. الاستعداد</td><td class="cmd">"Jun-bi!" (준비)</td><td>إمساك المروحة المطوية أفقياً أمام الصدر بكلتا اليدين.</td><td>تأكيد الإمساك بالحزام</td><td class="sig-cell">' + svgIcons.ready + '</td></tr>' +
+      '<tr><td>2. البدء</td><td class="cmd">"Si-jak!" (시작)</td><td>فتح المروحة بالكامل وتحريكها بقوة نحو الأسفل.</td><td>إعلان بدء المباراة</td><td class="sig-cell">' + svgIcons.start + '</td></tr>' +
+      '<tr><td>3. التوقف</td><td class="cmd">"Geu-cheo!" (그쳐)</td><td>رفع المروحة المفتوحة عالياً فوق الرأس ومد الذراع الأخرى أفقياً.</td><td>السقوط، انتهاء الوقت أو الخطأ</td><td class="sig-cell">' + svgIcons.stop + '</td></tr>' +
+      '<tr><td>4. الإنذار</td><td class="cmd">"Gyeong-go!" (경고)</td><td>الإشارة بطرف المروحة المطوية نحو المخالف ثم رفعها عمودياً.</td><td>تقنية محظورة أو سلبية</td><td class="sig-cell">' + svgIcons.warn + '</td></tr>' +
+      '<tr><td>5. إعلان الفائز</td><td class="cmd">"Seung!" (승)</td><td>إعادة اللاعبين للمنتصف ثم مد المروحة المفتوحة بزاوية 45° نحو الفائز.</td><td>إعلان الفائز بالجولة</td><td class="sig-cell">' + svgIcons.win + '</td></tr>' +
+      '<tr><td>6. الإعادة</td><td class="cmd">"Jae-si-hap!" (재시합)</td><td>تدوير المروحة المطوية دائرتين أمام الصدر.</td><td>السقوط المتزامن</td><td class="sig-cell">' + svgIcons.rematch + '</td></tr></table>'
+  },
+  pt: {
+    dir: "ltr",
+    badge: "PADRÃO OFICIAL DE COMPETIÇÃO INSF",
+    mainTitle: "REGRAS OFICIAIS DE COMPETIÇÃO E SINAIS COM LEQUE",
+    subTitle: "Federação Internacional de Ssireum do Norte (INSF)",
+    html: '<h2>CAPÍTULO I. REGRAS INTERNACIONAIS DE COMPETIÇÃO INSF</h2>' +
+      '<div class="rule-card"><h3>1. Vestimenta Livre e Faixa Branca de Algodão Obrigatória</h3><ul>' +
+      '<li><strong>Vestimenta Livre:</strong> Roupas esportivas, Dobok ou trajes tradicionais nacionais são livremente permitidos. Objetos metálicos devem ser removidos.</li>' +
+      '<li><strong>Faixa Branca Obrigatória:</strong> Todos os atletas devem usar uma faixa de algodão branco (10–15 cm de largura, 2,5–3 m de comprimento) na cintura.</li></ul></div>' +
+      '<div class="rule-card"><h3>2. Categorias e Início da Luta</h3><ul>' +
+      '<li><strong>Ssireum de Faixa:</strong> Ambos os atletas em pé seguram os dois lados da faixa branca e iniciam ao comando coreano <em>"Sijak!"</em> e sinal do leque.</li>' +
+      '<li><strong>Ssireum Mindung (Sem Faixa):</strong> Ambos os atletas separados avançam simultaneamente ao comando <em>"Sijak!"</em> e sinal do leque.</li></ul></div>' +
+      '<div class="rule-card"><h3>3. Critério de Vitória e Técnicas Permitidas</h3><ul>' +
+      '<li><strong>Queda = Derrota:</strong> Perde a luta o primeiro atleta que tocar o solo com qualquer parte do corpo exceto a planta dos pés.</li>' +
+      '<li><strong>Quedas Tradicionais Abertas:</strong> Todas as técnicas tradicionais de projeção (Ssireum, Luta Olímpica, Judô, Sambo, Kurash, Bökh) são permitidas.</li>' +
+      '<li><strong>Técnicas de Contato Permitidas:</strong> Empurrar o rosto ou pescoço com a palma aberta e pressionar a cabeça contra o peito do rival são permitidos.</li></ul></div>' +
+      '<div class="rule-card"><h3>4. Técnicas Proibidas (Segurança)</h3><ul>' +
+      '<li><strong>Proibidos Golpes Fortes:</strong> Socos, chutes, cotoveladas, joelhadas ou golpes traumáticos são proibidos.</li>' +
+      '<li><strong>Sem Estrangulamentos ou Chaves Articulares:</strong> Proibidas chaves de cotovelo, ombro, joelho ou dedos e estrangulamentos.</li>' +
+      '<li><strong>Proibido Projetar de Cabeça ou Pescoço:</strong> Proibido arremessar o oponente diretamente sobre a cabeça ou pescoço.</li>' +
+      '<li><strong>Sem Ataques Diretos ao Joelho:</strong> Proibido chutar ou atingir lateralmente a articulação do joelho.</li></ul></div>' +
+      '<h2>CAPÍTULO II. COMANDOS E SINAIS TRADICIONAIS COM LEQUE</h2>' +
+      '<table><tr><th>Fase</th><th>Comando em Coreano</th><th>Sinal Tradicional com Leque INSF</th><th>Aplicação</th><th style="text-align:center;">Sinal</th></tr>' +
+      '<tr><td>1. Preparar</td><td class="cmd">"Jun-bi!" (준비)</td><td>Segurar o leque fechado horizontalmente na altura do peito com ambas as mãos.</td><td>Confirmar pegada ou alinhamento</td><td class="sig-cell">' + svgIcons.ready + '</td></tr>' +
+      '<tr><td>2. Iniciar</td><td class="cmd">"Si-jak!" (시작)</td><td>Abrir o leque de uma vez e baixá-lo com firmeza.</td><td>Iniciar o combate (sem apito)</td><td class="sig-cell">' + svgIcons.start + '</td></tr>' +
+      '<tr><td>3. Parar</td><td class="cmd">"Geu-cheo!" (그쳐)</td><td>Erguer o leque aberto acima da cabeça e estender o outro braço.</td><td>Queda, tempo, saída ou falta</td><td class="sig-cell">' + svgIcons.stop + '</td></tr>' +
+      '<tr><td>4. Advertência</td><td class="cmd">"Gyeong-go!" (경고)</td><td>Apontar a ponta do leque fechado ao infrator e erguê-lo verticalmente.</td><td>Técnica proibida ou passividade</td><td class="sig-cell">' + svgIcons.warn + '</td></tr>' +
+      '<tr><td>5. Vencedor</td><td class="cmd">"Seung!" (승)</td><td>Retornar ao centro e estender o leque aberto a 45° para o vencedor.</td><td>Declarar o vencedor da rodada</td><td class="sig-cell">' + svgIcons.win + '</td></tr>' +
+      '<tr><td>6. Nova Luta</td><td class="cmd">"Jae-si-hap!" (재시합)</td><td>Girar o leque fechado em dois círculos diante do peito.</td><td>Queda simultânea (empate)</td><td class="sig-cell">' + svgIcons.rematch + '</td></tr></table>'
+  },
+  fr: {
+    dir: "ltr",
+    badge: "NORME OFFICIELLE DE COMPÉTITION INSF",
+    mainTitle: "RÈGLES OFFICIELLES DE COMPÉTITION ET SIGNAUX À L'ÉVENTAIL",
+    subTitle: "Fédération Internationale de Ssireum du Nord (INSF)",
+    html: '<h2>CHAPITRE I. RÈGLES INTERNATIONALES DE COMPÉTITION INSF</h2>' +
+      '<div class="rule-card"><h3>1. Tenue Libre et Ceinture Blanche en Coton Obligatoire</h3><ul>' +
+      '<li><strong>Tenue Libre :</strong> Les tenues de sport, Dobok ou costumes traditionnels nationaux sont librement autorisés. Tout objet métallique doit être retiré.</li>' +
+      '<li><strong>Ceinture Blanche Obligatoire :</strong> Tous les compétiteurs doivent porter une ceinture en coton blanc (largeur 10–15 cm, longueur 2,5–3 m) autour de la taille.</li></ul></div>' +
+      '<div class="rule-card"><h3>2. Catégories et Début du Combat</h3><ul>' +
+      '<li><strong>Ssireum avec Ceinture :</strong> Les deux athlètes debout saisissent la ceinture blanche et commencent au commandement <em>« Sijak ! »</em> et au signal de l\'éventail.</li>' +
+      '<li><strong>Ssireum Mindung (Sans Ceinture) :</strong> Les deux athlètes debout à distance s\'engagent simultanément au commandement <em>« Sijak ! »</em> et au signal de l\'éventail.</li></ul></div>' +
+      '<div class="rule-card"><h3>3. Critères de Victoire et Techniques Autorisées</h3><ul>' +
+      '<li><strong>Chute = Défaite :</strong> Perd la manche le premier athlète dont une partie du corps autre que la plante des pieds touche le sol.</li>' +
+      '<li><strong>Projections Traditionnelles Ouvertes :</strong> Toutes les techniques traditionnelles de projection (Ssireum, Lutte, Judo, Sambo, Kurash, Bökh) sont autorisées.</li>' +
+      '<li><strong>Techniques de Contact Autorisées :</strong> Pousser le visage ou le cou avec la paume ouverte et pousser avec la tête contre la poitrine sont autorisés.</li></ul></div>' +
+      '<div class="rule-card"><h3>4. Techniques Interdites (Sécurité)</h3><ul>' +
+      '<li><strong>Interdiction des Frappes Fortes :</strong> Coups de poing, coups de pied, coudes, genoux ou frappes violentes sont interdits.</li>' +
+      '<li><strong>Pas d\'Étranglements ni de Clés Articulaires :</strong> Étranglements et torsions articulaires (coude, épaule, genou, doigts) sont interdits.</li>' +
+      '<li><strong>Interdiction de Projeter sur la Tête ou le Cou :</strong> Projeter un adversaire directement sur la tête ou le cou est strictement interdit.</li>' +
+      '<li><strong>Pas de Plaquages Directs sur le Genou :</strong> Frapper ou plaquer latéralement l\'articulation du genou est interdit.</li></ul></div>' +
+      '<h2>CHAPITRE II. COMMANDEMENTS ET SIGNAUX TRADITIONNELS À L\'ÉVENTAIL</h2>' +
+      '<table><tr><th>Étape</th><th>Ordre en Coréen</th><th>Signal Traditionnel à l\'Éventail INSF</th><th>Application</th><th style="text-align:center;">Signal</th></tr>' +
+      '<tr><td>1. Prêt</td><td class="cmd">"Jun-bi!" (준비)</td><td>Tenir l\'éventail fermé horizontalement devant la poitrine à deux mains.</td><td>Confirmer la saisie ou l\'alignement</td><td class="sig-cell">' + svgIcons.ready + '</td></tr>' +
+      '<tr><td>2. Début</td><td class="cmd">"Si-jak!" (시작)</td><td>Ouvrir brusquement l\'éventail et l\'abaisser avec fermeté.</td><td>Déclarer le début (sans sifflet)</td><td class="sig-cell">' + svgIcons.start + '</td></tr>' +
+      '<tr><td>3. Arrêt</td><td class="cmd">"Geu-cheo!" (그쳐)</td><td>Lever l\'éventail ouvert au-dessus de la tête et tendre l\'autre bras.</td><td>Chute, temps, sortie ou faute</td><td class="sig-cell">' + svgIcons.stop + '</td></tr>' +
+      '<tr><td>4. Avertissement</td><td class="cmd">"Gyeong-go!" (경고)</td><td>Pointer le bout de l\'éventail fermé vers le fautif puis le lever verticalement.</td><td>Technique interdite ou passivité</td><td class="sig-cell">' + svgIcons.warn + '</td></tr>' +
+      '<tr><td>5. Vainqueur</td><td class="cmd">"Seung!" (승)</td><td>Revenir au centre et tendre l\'éventail ouvert à 45° vers le vainqueur.</td><td>Proclamer le vainqueur de la manche</td><td class="sig-cell">' + svgIcons.win + '</td></tr>' +
+      '<tr><td>6. Reprise</td><td class="cmd">"Jae-si-hap!" (재시합)</td><td>Faire deux cercles avec l\'éventail fermé devant la poitrine.</td><td>Chute simultanée (égalité)</td><td class="sig-cell">' + svgIcons.rematch + '</td></tr></table>'
+  }
+};
+
+function setLang(lang, btn) {
+  const t = data[lang];
+  document.documentElement.dir = t.dir;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('badge').innerText = t.badge;
+  document.getElementById('mainTitle').innerText = t.mainTitle;
+  document.getElementById('subTitle').innerText = t.subTitle;
+  document.getElementById('contentArea').innerHTML = t.html;
+}
+
+window.onload = () => setLang('en', document.querySelector('.lang-btn'));
+</script>
+</body>
+</html>
